@@ -1,16 +1,50 @@
 # New API
 
-* [getUserIllustsData](#getuserillustsdata)
+* [getUserData](#getuserdata)
   * [response](#response)
-* [getBookmarkData](#getbookmarkdata)
+* [getUserIllustsData](#getuserillustsdata)
   * [response](#response-1)
-* [getIllustData](#getillustdata)
+* [getBookmarkData](#getbookmarkdata)
   * [response](#response-2)
-* [getIllustUgoiraMeta](#getillustugoirameta)
+* [getIllustData](#getillustdata)
   * [response](#response-3)
-* [postIllustLike](#postillustlike)
+* [getIllustUgoiraMeta](#getillustugoirameta)
   * [response](#response-4)
+* [postIllustLike](#postillustlike)
+  * [response](#response-5)
 
+## getUserData
+* url: `/ajax/user/{{user_id}}`
+* method: `GET`
+
+### response
+```
+/* /ajax/user/94883 */
+{
+  "error": false,
+  "message": "",
+  "body": {
+    "userId": "94883",
+    "name": "6U☆コミ1-あ53a",
+    "image": "https://i.pximg.net/user-profile/img/2017/08/06/00/13/51/12985891_2ac0f8ebbf3d1a67d822602e95aa20fe_50.png",
+    "premium": true,
+    "isFollowed": true,
+    "background": {
+      "color": "FFFFFF",
+      "extra": {
+        "user_account": "9yu",
+        "user_bg_user_id": "94883",
+        "user_bg_color": "FFFFFF",
+        "user_bg_useimg": "0",
+        "user_bg_repeat": "no",
+        "user_bg_fixed": "1",
+        "user_bg_filename": "/img/2016/05/17/12/20160517120024_94883_76db44c25d138caa95be3d176fc95d18",
+        "user_bg_ext": "jpg"
+      }
+    }
+  }
+}
+```
 ## getUserIllustsData
 * url: `/ajax/user/{{user_id}}/illusts`
 * method: `GET`
