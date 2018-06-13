@@ -4,7 +4,7 @@
   * [response](#response)
 * [getUserIllustsData](#getuserillustsdata)
   * [response](#response-1)
-* [getBookmarkData](#getbookmarkdata)
+* [getIllustBookmarkData](#getillustbookmarkdata)
   * [response](#response-2)
 * [getIllustData](#getillustdata)
   * [response](#response-3)
@@ -91,7 +91,7 @@
 }
 ```
 
-## getBookmarkData
+## getIllustBookmarkData
 * url: `/ajax/illust/{{illust_id}}/bookmarkData`
 * method: `GET`
 
