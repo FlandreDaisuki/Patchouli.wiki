@@ -14,7 +14,7 @@
   * [response](#response-5)
 * [postAddBookmark](#postaddbookmark)
   * [response](#response-6)
-* [postDeleteBookmark](#postdeletebookmark)
+* [postDeleteBookmark / postAddBookmark (RPC API)](#postdeletebookmark--postaddbookmark-rpc-api)
   * [response](#response-7)
 
 ## getUserData
@@ -474,15 +474,16 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
 }
 ```
 
-## postDeleteBookmark
+## postDeleteBookmark / postAddBookmark (RPC API)
 
 * url: `/rpc/index.php`
 * method: `POST`
 * headers: 
-  * Content-Type: application/json
-  * x-csrf-token: globalInitData.token
+  * Content-Type: application/x-www-form-urlencoded
 * credentials: same-origin             // with cookie
-* body: `JSON.stringify({bookmark_id, mode: "delete_illust_bookmark"})`
+* body:
+  * delete: `bookmark_id={{bookmark_id}}&mode=delete_illust_bookmark`
+  * add: `mode=save_illust_bookmark&illust_id={{illust_id}}&restrict=0&comment=&tags=&tt={{globalInitData.token}}`
 
 ### response
 ```
