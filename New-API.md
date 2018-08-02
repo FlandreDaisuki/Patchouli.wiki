@@ -12,6 +12,10 @@
   * [response](#response-4)
 * [postIllustLike](#postillustlike)
   * [response](#response-5)
+* [postAddBookmark](#postaddbookmark)
+  * [response](#response-6)
+* [postDeleteBookmark](#postdeletebookmark)
+  * [response](#response-7)
 
 ## getUserData
 * url: `/ajax/user/{{user_id}}`
@@ -445,5 +449,46 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   "body": {
     "is_liked": false  // or true if liked
   }
+}
+```
+
+## postAddBookmark
+
+* url: `/ajax/illusts/bookmarks/add`
+* method: `POST`
+* headers: 
+  * Content-Type: application/json
+  * x-csrf-token: globalInitData.token
+* credentials: same-origin             // with cookie
+* body: `JSON.stringify({comment, illust_id, restrict: 0, tags: []})`
+
+### response
+```
+{
+  "error": false,
+  "message": "",
+  "body": {
+    "last_bookmark_id": "4666741222",
+    "stacc_status_id": "3628232958"
+  }
+}
+```
+
+## postDeleteBookmark
+
+* url: `/rpc/index.php`
+* method: `POST`
+* headers: 
+  * Content-Type: application/json
+  * x-csrf-token: globalInitData.token
+* credentials: same-origin             // with cookie
+* body: `JSON.stringify({bookmark_id: 4666738051, mode: "delete_illust_bookmark"})`
+
+### response
+```
+{
+  "error": false,
+  "message": "",
+  "body": []
 }
 ```
