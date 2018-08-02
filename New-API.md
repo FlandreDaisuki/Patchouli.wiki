@@ -482,7 +482,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   * Content-Type: application/json
   * x-csrf-token: globalInitData.token
 * credentials: same-origin             // with cookie
-* body: `JSON.stringify({bookmark_id: 4666738051, mode: "delete_illust_bookmark"})`
+* body: `JSON.stringify({bookmark_id, mode: "delete_illust_bookmark"})`
 
 ### response
 ```
