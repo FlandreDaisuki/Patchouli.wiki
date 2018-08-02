@@ -14,7 +14,7 @@
   * [response](#response-5)
 * [postAddBookmark](#postaddbookmark)
   * [response](#response-6)
-* [postDeleteBookmark / postAddBookmark (RPC API)](#postdeletebookmark--postaddbookmark-rpc-api)
+* [postRPCDeleteBookmark / postRPCAddBookmark](#postrpcdeletebookmark--postrpcaddbookmark)
   * [response](#response-7)
 
 ## getUserData
@@ -474,7 +474,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
 }
 ```
 
-## postDeleteBookmark / postAddBookmark (RPC API)
+## postRPCDeleteBookmark / postRPCAddBookmark
 
 ref: [Pixiv 一鍵收藏 EX](https://github.com/maple3142/browser-extensions/blob/master/scripts/pixiv-one-click-bookmark-ex.user.js)
 
