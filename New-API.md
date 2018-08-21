@@ -17,81 +17,133 @@
 * [postRPCDeleteBookmark / postRPCAddBookmark](#postrpcdeletebookmark--postrpcaddbookmark)
   * [response](#response-7)
 
+## pre-define struct
+
+### DynamicHTMLScriptURL
+Return a script string that will call `document.write`
+
+### IdString
+Return a string that is integer number greater than 0
+
+### SmallIllustData
+```js
+{
+  id: IdString,
+  title: String,
+  illustType: Number, // 0 -> illust; 1 -> manga; 2 -> ugoira
+  xRestrict: Number, // ???
+  url: URLString,
+  tags: String[],
+  userId: IdString,
+  width: Number,
+  height: Number,
+  pageCount: Number,
+  isBookmarkable: Boolean,
+  bookmarkData: null || {
+    id: IdString,
+    private: Boolean,
+  },
+}
+```
+
 ## getUserData
 * url: `/ajax/user/{{user_id}}`
 * method: `GET`
 
 ### response
-```
-/* /ajax/user/94883 */
+```js
 {
-  "error": false,
-  "message": "",
-  "body": {
-    "userId": "94883",
-    "name": "6U☆コミ1-あ53a",
-    "image": "https://i.pximg.net/user-profile/img/2017/08/06/00/13/51/12985891_2ac0f8ebbf3d1a67d822602e95aa20fe_50.png",
-    "premium": true,
-    "isFollowed": true,
-    "background": {
-      "color": "FFFFFF",
-      "extra": {
-        "user_account": "9yu",
-        "user_bg_user_id": "94883",
-        "user_bg_color": "FFFFFF",
-        "user_bg_useimg": "0",
-        "user_bg_repeat": "no",
-        "user_bg_fixed": "1",
-        "user_bg_filename": "/img/2016/05/17/12/20160517120024_94883_76db44c25d138caa95be3d176fc95d18",
-        "user_bg_ext": "jpg"
-      }
-    }
-  }
+  error: Boolean,
+  message: String,
+  body: {
+    userId: IdString,
+    name: String,
+    image: URLString,
+    imageBig: URLString,
+    premium: Boolean,
+    isFollowed: Boolean,
+    background: null || {
+      repeat: String, // repeat-y / repeat / no-repeat
+      color: null || ColorHex, // [A-Z0-9]{6}
+      url: URLString,
+    },
+    partial: Number,
+  },
 }
 ```
 ## getUserIllustsData
 * url: `/ajax/user/{{user_id}}/illusts`
 * method: `GET`
-* param: `ids[0]={{illust_id[0]}}&ids[1]={{illust_id[1]}}&...`
+* param: `ids[]={{illust_id[0]}}&ids[]={{illust_id[1]}}&...`
   * limit≧65
 
 ### response
-```
-/* /ajax/user/72731/illusts?ids[0]=60499722 */
+```js
 {
-  "error": false,
-  "message": "",
-  "body": {
-    "60499722": {
-      "illustId": "60499722",
-      "illustTitle": "おくち紅魔館まとめ",
-      "illustType": 0,
-      "xRestrict": 0,
-      "isMuted": false,
-      "url": "https://i.pximg.net/c/240x240/img-master/img/2016/12/23/09/42/32/60499722_p0_master1200.jpg",
-      "tags": [
-        "東方",
-        "レミリア・スカーレット",
-        "紅美鈴",
-        "パチュリー・ノーレッジ",
-        "紅魔館メンバー",
-        "口",
-        "フランドール・スカーレット",
-        "十六夜咲夜",
-        "R-15",
-        "東方Project7500users入り"
-      ],
-      "userId": "72731",
-      "isBookmarkable": true,
-      "bookmarkData": {        // if not added bookmark, is null
-        "id": "3030585569",
-        "private": false
-      },
-      "width": 679,
-      "height": 800,
-      "pageCount": 6
+  error: Boolean,
+  message: String,
+  body: {
+    ...
+    [illustId]: { isMuted: Boolean } extends SmallIllustData,
+  },
+}
+```
+## getUserProfileData
+* url: `/ajax/user/{{user_id}}/profile/all`
+* method: `GET`
+
+### response
+```js
+{
+  error: Boolean,
+  message: String,
+  body: {
+    illusts: {
+      ...
+      [illustId]: SmallIllustData
     }
-  }
+    manga: {
+      ...[illustId]: SmallIllustData
+    },
+    novels: [], // ???
+    mangaSeries: [], // ???
+    pickup: [], // ???
+    bookmarkCount: {
+      public: {
+        illust: Number,
+        novel: Number
+      },
+      private: {
+        illust: Number,
+        novel: Number
+      }
+    },
+    zoneConfig: {
+      header: DynamicHTMLScriptURL,
+      footer: DynamicHTMLScriptURL,
+      logo: DynamicHTMLScriptURL,
+    },
+  },
+}
+```
+
+## getUserBookmarkData
+* url: `/ajax/user/${user_id}/illusts/bookmarks`
+* method: `GET`
+* param: `limit=&offset=&rest=&tag=`
+  * offset, limit: fetch `offset` data from `offset`
+  * rest: `show` as public, `hide` as private
+  * tag: tag string
+
+### response
+```js
+{
+  error: Boolean,
+  message: String,
+  body: {
+    works: ({ profileImgUrl: URLString } extends SmallIllustData)[],
+    total: Number,
+  },
 }
 ```
 
@@ -100,19 +152,18 @@
 * method: `GET`
 
 ### response
-```
-/* /ajax/illust/60499722/bookmarkData */
+```js
 {
-  "error": false,
-  "message": "",
-  "body": {
-    "illustId": 60499722,
-    "isBookmarkable": true,
-    "bookmarkData": {         // if not added bookmark, is null
-      "id": "3030585569",
-      "private": false
-    }
-  }
+  error: Boolean,
+  message: String,
+  body: {
+    illustId: IdString,
+    isBookmarkable: Boolean,
+    bookmarkData: null || {
+      id: IdString,
+      private: Boolean,
+    },
+  },
 }
 ```
 
@@ -124,9 +175,26 @@
 ```
 /* /ajax/illust/60499722 */
 {
-  "error": false,
-  "message": "",
-  "body": {
+  error: Boolean,
+  message: String,
+  body: {
+    illustId: IdString,
+    illustTitle: String,
+    illustComment: String,
+    id: IdString, // the same as illustId
+    title: String, // the same as illustTitle
+    description: String, // the same as illustComment
+    illustType: Number, // 0 -> illust; 1 -> manga; 2 -> ugoira
+    createDate: DateString, // like Date.prototypr.toISOString but no Z; yyyy-mm-ddTHH:MM:SS+00:00
+    uploadDate: DateString,
+    restrict: Number, // ???
+    xRestrict: Number, // ???
+    urls: {
+      mini: URLString,
+      mini: URLString,
+      mini: URLString,
+      mini: URLString,
+    },
     "illustId": "60499722",
     "illustTitle": "おくち紅魔館まとめ",
     "illustType": 0,                    // 0: illust, 1: manga, 2:ugoira
