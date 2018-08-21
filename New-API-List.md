@@ -2,6 +2,8 @@
 
 **_Welcome to use these API in your script or help me to enhance and complete this wiki_**
 
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="創用 CC 授權條款" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a>
+
 * [Pre-define Struct](#pre-define-struct)
   * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
   * [IdString](#idstring)
