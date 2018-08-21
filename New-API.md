@@ -1,9 +1,12 @@
 # New API
+
+**_Welcome to use these API in your script or give me an issue to enhance and complete this wiki_**
+
 * [Pre-define Struct](#pre-define-struct)
   * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
   * [IdString](#idstring)
   * [BasicIllustData](#basicillustdata)
-  * [TagStruct](#tagstruct)
+  * [TagDetailData](#tagdetaildata)
 * [getUserData](#getuserdata)
   * [response](#response)
 * [getUserIllustsData](#getuserillustsdata)
@@ -54,7 +57,7 @@ Return a string that is integer number greater than 0
 }
 ```
 
-### TagStruct
+### TagDetailData
 ```js
 {
   tag: String,
@@ -222,7 +225,7 @@ Return a string that is integer number greater than 0
     tags: {
       authorId: IdString,
       isLocked: Boolean,
-      tags: TagStruct[],
+      tags: TagDetailData[],
       writable: Boolean
     },
     storableTags: HashString[],
