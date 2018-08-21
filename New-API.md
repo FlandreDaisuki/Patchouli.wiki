@@ -1,23 +1,31 @@
 # New API
-
+* [Pre-define Struct](#pre-define-struct)
+  * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
+  * [IdString](#idstring)
+  * [BasicIllustData](#basicillustdata)
+  * [TagStruct](#tagstruct)
 * [getUserData](#getuserdata)
   * [response](#response)
 * [getUserIllustsData](#getuserillustsdata)
   * [response](#response-1)
-* [getIllustBookmarkData](#getillustbookmarkdata)
+* [getUserProfileData](#getuserprofiledata)
   * [response](#response-2)
-* [getIllustData](#getillustdata)
+* [getUserBookmarkData](#getuserbookmarkdata)
   * [response](#response-3)
-* [getIllustUgoiraMeta](#getillustugoirameta)
+* [getIllustBookmarkData](#getillustbookmarkdata)
   * [response](#response-4)
-* [postIllustLike](#postillustlike)
+* [getIllustData](#getillustdata)
   * [response](#response-5)
-* [postAddBookmark](#postaddbookmark)
+* [getIllustUgoiraMeta](#getillustugoirameta)
   * [response](#response-6)
-* [postRPCDeleteBookmark / postRPCAddBookmark](#postrpcdeletebookmark--postrpcaddbookmark)
+* [postIllustLike](#postillustlike)
   * [response](#response-7)
+* [postAddBookmark](#postaddbookmark)
+  * [response](#response-8)
+* [postRPCDeleteBookmark / postRPCAddBookmark](#postrpcdeletebookmark--postrpcaddbookmark)
+  * [response](#response-9)
 
-## pre-define struct
+## Pre-define Struct
 
 ### DynamicHTMLScriptURL
 Return a script string that will call `document.write`
@@ -25,7 +33,7 @@ Return a script string that will call `document.write`
 ### IdString
 Return a string that is integer number greater than 0
 
-### SmallIllustData
+### BasicIllustData
 ```js
 {
   id: IdString,
@@ -99,7 +107,7 @@ Return a string that is integer number greater than 0
   message: String,
   body: {
     ...
-    [illustId]: { isMuted: Boolean } extends SmallIllustData,
+    [illustId]: { isMuted: Boolean } extends BasicIllustData,
   },
 }
 ```
@@ -115,11 +123,11 @@ Return a string that is integer number greater than 0
   body: {
     illusts: {
       ...
-      [illustId]: SmallIllustData,
+      [illustId]: BasicIllustData,
     }
     manga: {
       ...
-      [illustId]: SmallIllustData,
+      [illustId]: BasicIllustData,
     },
     novels: [], // ???
     mangaSeries: [], // ???
@@ -157,7 +165,7 @@ Return a string that is integer number greater than 0
   error: Boolean,
   message: String,
   body: {
-    works: ({ profileImgUrl: URLString } extends SmallIllustData)[],
+    works: ({ profileImgUrl: URLString } extends BasicIllustData)[],
     total: Number,
   },
 }
@@ -223,7 +231,7 @@ Return a string that is integer number greater than 0
     userAccount: String,
     userIllusts: {
       ...
-      [illustId]: null || SmallIllustData,
+      [illustId]: null || BasicIllustData,
     },
     likeData: Boolean, // ???
     width: Number,
@@ -272,10 +280,10 @@ Return a string that is integer number greater than 0
       responsive: {
         url: DynamicHTMLScriptURL
       },
-      300x250: {
+      "300x250": {
         url: DynamicHTMLScriptURL
       },
-      500x500: {
+      "500x500": {
         url: DynamicHTMLScriptURL
       },
       header: {
