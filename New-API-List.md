@@ -157,7 +157,7 @@ Return a string that is integer number greater than 0
 ```
 
 ## getUserBookmarkData
-* url: `/ajax/user/${user_id}/illusts/bookmarks`
+* url: `/ajax/user/{{user_id}}/illusts/bookmarks`
 * method: `GET`
 * param: `limit=&offset=&rest=&tag=`
   * offset, limit: fetch `offset` data from `offset`
