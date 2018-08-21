@@ -1,6 +1,6 @@
 # New Pixiv API List
 
-**_Welcome to use these API in your script or give me an issue to enhance and complete this wiki_**
+**_Welcome to use these API in your script or help me to enhance and complete this wiki_**
 
 * [Pre-define Struct](#pre-define-struct)
   * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
