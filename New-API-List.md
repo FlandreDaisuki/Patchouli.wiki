@@ -74,6 +74,17 @@ Return a string that is integer number greater than 0
 }
 ```
 
+### PickupableData
+```js
+{
+  type: String, // One of ['fanbox', 'comikeWebCatalog']
+  title: String,
+  url: URLString,
+  description: String,
+  imageUrl: URLString,
+}
+```
+
 ## getUserData
 * url: `/ajax/user/{{user_id}}`
 * method: `GET`
@@ -136,7 +147,7 @@ Return a string that is integer number greater than 0
     },
     novels: [], // ???
     mangaSeries: [], // ???
-    pickup: [], // ???
+    pickup: PickupableData[],
     bookmarkCount: {
       public: {
         illust: Number,
