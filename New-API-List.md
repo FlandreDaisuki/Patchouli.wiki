@@ -124,7 +124,7 @@ Return a string that is integer number greater than 0
     isFollowed: Boolean,
     background: null || {
       repeat: String, // One of ["repeat-y", "repeat", "no-repeat"]
-      color: null || ColorHex, // [A-Z0-9]{6}
+      color: null || ColorHexString, // [A-Z0-9]{6}
       url: URLString,
     },
     partial: Number,
