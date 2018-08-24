@@ -9,7 +9,7 @@
   * [IdString](#idstring)
   * [BasicIllustData](#basicillustdata)
   * [TagDetailData](#tagdetaildata)
-　* [PickupableData](#pickupabledata)
+  * [PickupableData](#pickupabledata)
 * [getUserData](#getuserdata)
   * [response](#response)
 * [getUserIllustsData](#getuserillustsdata)
