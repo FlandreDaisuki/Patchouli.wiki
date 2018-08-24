@@ -9,6 +9,7 @@
   * [IdString](#idstring)
   * [BasicIllustData](#basicillustdata)
   * [TagDetailData](#tagdetaildata)
+　* [PickupableData](#pickupabledata)
 * [getUserData](#getuserdata)
   * [response](#response)
 * [getUserIllustsData](#getuserillustsdata)
@@ -146,7 +147,16 @@ Return a string that is integer number greater than 0
       [illustId]: BasicIllustData,
     },
     novels: [], // ???
-    mangaSeries: [], // ???
+    mangaSeries: [] || {
+      ...
+      [mangaSeriesId]: {
+        id: IdString,
+        title: String,
+        total: String, // but String of Number. why... pixiv why...
+        url: URLString,
+        updateDate: DateString, // format: "yyyy-mm-dd HH:MM:SS"
+      },
+    }
     pickup: PickupableData[],
     bookmarkCount: {
       public: {
@@ -224,7 +234,7 @@ Return a string that is integer number greater than 0
     title: String, // the same as illustTitle
     description: String, // the same as illustComment
     illustType: Number, // One of [0 -> illust, 1 -> manga, 2 -> ugoira]
-    createDate: DateString, // like Date.prototypr.toISOString but no Z; yyyy-mm-ddTHH:MM:SS+00:00
+    createDate: DateString, // format: "yyyy-mm-ddTHH:MM:SS+00:00" (like Date.prototypr.toISOString but no Z)
     uploadDate: DateString,
     restrict: Number, // ???
     xRestrict: Number, // ???
