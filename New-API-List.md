@@ -5,6 +5,7 @@
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="創用 CC 授權條款" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a>
 
 * [Pre-define Struct](#pre-define-struct)
+  * [BasicResponseFormat](#basicresponseformat)
   * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
   * [IdString](#idstring)
   * [BasicIllustData](#basicillustdata)
@@ -32,6 +33,25 @@
   * [response](#response-9)
 
 ## Pre-define Struct
+
+### BasicResponseFormat
+```js
+// return status code: 2xx
+{
+  error: false,
+  message: "",
+  body: null || [] || {...}
+}
+// Be careful, even error is false but body is null or empty array...
+// We call this situation following: NullBodyResponse
+
+// return status code: 4xx
+{
+  error: true,
+  message: String, // non-empty string
+  body: []
+}
+```
 
 ### DynamicHTMLScriptURL
 Return a script string that will call `document.write`
@@ -78,7 +98,7 @@ Return a string that is integer number greater than 0
 ### PickupableData
 ```js
 {
-  type: String, // One of ['fanbox', 'comikeWebCatalog']
+  type: String, // One of ['fanbox', 'comikeWebCatalog', ???]
   title: String,
   url: URLString,
   description: String,
@@ -116,6 +136,7 @@ Return a string that is integer number greater than 0
 * method: `GET`
 * param: `ids[]={{illust_id[0]}}&ids[]={{illust_id[1]}}&...`
   * limit≧65
+* Has [NullBodyResponse](#basicresponseformat): `[]`
 
 ### response
 ```js
@@ -131,6 +152,7 @@ Return a string that is integer number greater than 0
 ## getUserProfileData
 * url: `/ajax/user/{{user_id}}/profile/all`
 * method: `GET`
+* Has [NullBodyResponse](#basicresponseformat): `null`
 
 ### response
 ```js
@@ -184,6 +206,7 @@ Return a string that is integer number greater than 0
   * offset, limit: fetch `offset` data from `offset`
   * rest: `show` as public, `hide` as private
   * tag: tag string
+* Has [NullBodyResponse](#basicresponseformat): `null`
 
 ### response
 ```js
