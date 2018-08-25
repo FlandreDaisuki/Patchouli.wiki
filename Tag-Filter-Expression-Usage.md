@@ -8,13 +8,13 @@ Plan to implement *Tag Filter Expression* on v4.2.0
 * `<space>||<space>`: **OR** operator, contains 2 space ` ` and 2 `|`
 * `<space>&&<space>`: **AND** operator, contains 2 space ` ` and 2 `&`
 * `{` and `}`: can group conditions as sub-expression to prevent mixed operator in the same level expression
-* prefix`-`: **NOT** operator, will exclude image which has that tag
-* prefix`+`: **DO** operator, will include image which has that tag
-* prefix`+` can be ignored
+* prefix`-`: **NOT** operator, will exclude image which has the tag
+* prefix`+`: **DO** operator, will include image which has the tag
+* prefix`+` can be omitted
 * use the same operator in same level expression
-* group can't nested
-* if no **AND** or **OR** operator between (sub-)expression, use **AND** operator as default
-* case insensitivity
+* no nested group support
+* if no **AND** or **OR** operator between (sub-)expression, **AND** operator will be used as default
+* case insensitive
 
 ## Good Expression Examples
 * `fate`
