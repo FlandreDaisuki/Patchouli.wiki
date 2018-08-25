@@ -1,8 +1,8 @@
-# Tag Filter Expression Usage (WIP)
+# Tag Filter Query Usage (WIP)
 
 Pure RexExp implementation before v4.1.x
 
-Plan to implement *Tag Filter Expression* on v4.2.0
+Plan to implement *Tag Filter Query* on v4.2.0
 
 ## Basic
 * `<space>||<space>`: **OR** operator, contains 2 space ` ` and 2 `|`
