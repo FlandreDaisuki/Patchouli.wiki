@@ -7,7 +7,7 @@ Plan to implement *Tag Filter Expression* on v4.2.0
 ## Basic
 * `<space>||<space>`: **OR** operator, contains 2 space ` ` and 2 `|`
 * `<space>&&<space>`: **AND** operator, contains 2 space ` ` and 2 `&`
-* `{` and `}`: can group conditions as sub-expression which has mixed operator in the expression
+* `{` and `}`: can group conditions as sub-expression to prevent mixed operator in the same level expression
 * prefix`-`: **NOT** operator, will exclude image which has that tag
 * prefix`+`: **DO** operator, will include image which has that tag
 * prefix`+` can be ignored
