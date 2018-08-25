@@ -30,9 +30,9 @@ Plan to implement *Tag Filter Expression* on v4.2.0
   * show images which one of tags contains `パチュリー` or `フラン`
 * `東方 && {フラン || アリス}` or `東方 {フラン || アリス}`
   * show images which one of tags contains `フラン` or `アリス` and one of tags contains `東方`
-* `A && B && C` || `A B C`
+* `A && B && C` or `A B C`
   * show images which one of tags contains `A` and `B` and `C` 
-* `A && {C || D || E} && -B` || `A -B {C || D || E}`
+* `A && {C || D || E} && -B` or `A -B {C || D || E}`
   * show images which one of tags contains `A` and `B` and one of tags contains `C` or `D` or `E`
   * `A` and `-B` and `{C || D || E}` are the same level expression
   * `C` and `D` and `E` are the same level expression
