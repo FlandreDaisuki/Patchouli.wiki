@@ -286,12 +286,12 @@ Return a string that contains no space
       ...
       [illustId]: null || BasicIllustData,
     },
-    likeData: Boolean, // ???
+    likeData: Boolean, // Do you like this illust today
+    likeCount: Number,
     width: Number,
     height: Number,
     pageCount: Number,
     bookmarkCount: Number,
-    likeCount: Number,
     commentCount: Number,
     responseCount: Number,
     viewCount: Number,
