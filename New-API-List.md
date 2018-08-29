@@ -8,6 +8,7 @@
   * [BasicResponseFormat](#basicresponseformat)
   * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
   * [IdString](#idstring)
+  * [TagString](#tagstring)
   * [BasicIllustData](#basicillustdata)
   * [TagDetailData](#tagdetaildata)
   * [PickupableData](#pickupabledata)
