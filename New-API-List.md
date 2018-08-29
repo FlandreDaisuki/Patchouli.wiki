@@ -59,15 +59,18 @@ Return a script string that will call `document.write`
 ### IdString
 Return a string that is integer number greater than 0
 
+### TagString
+Return a string that contains no space
+
 ### BasicIllustData
 ```js
 {
   id: IdString,
   title: String,
   illustType: Number, // One of [0 -> illust, 1 -> manga, 2 -> ugoira]
-  xRestrict: Number, // ???
+  xRestrict: Number, // One of [0 -> General, 1 -> R-18, 2 -> R-18G]
   url: URLString,
-  tags: String[],
+  tags: TagString[],
   userId: IdString,
   width: Number,
   height: Number,
@@ -83,7 +86,7 @@ Return a string that is integer number greater than 0
 ### TagDetailData
 ```js
 {
-  tag: String,
+  tag: TagString,
   locked: Boolean,
   deletable: Boolean,
   userId: IdString,
@@ -205,7 +208,7 @@ Return a string that is integer number greater than 0
 * param: `limit=&offset=&rest=&tag=`
   * offset, limit: fetch `offset` data from `offset`
   * rest: `show` as public, `hide` as private
-  * tag: tag string
+  * tag: TagString join with `,`
 * Has [NullBodyResponse](#basicresponseformat): `null`
 
 ### response
@@ -260,7 +263,7 @@ Return a string that is integer number greater than 0
     createDate: DateString, // format: "yyyy-mm-ddTHH:MM:SS+00:00" (like Date.prototypr.toISOString but no Z)
     uploadDate: DateString,
     restrict: Number, // ???
-    xRestrict: Number, // ???
+    xRestrict: Number, // One of [0 -> General, 1 -> R-18, 2 -> R-18G]
     urls: {
       mini: URLString,
       thumb: URLString,
@@ -377,7 +380,13 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   * Content-Type: application/json
   * x-csrf-token: globalInitData.token
 * credentials: same-origin             // with cookie
-* body: `JSON.stringify({illust_id})`
+* body: `JSON.stringify` following object
+
+  ```js
+  {
+    "illust_id": IdString,
+  }
+  ```
 
 ### response
 ```js
@@ -398,7 +407,16 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   * Content-Type: application/json
   * x-csrf-token: globalInitData.token
 * credentials: same-origin             // with cookie
-* body: `JSON.stringify({comment, illust_id, restrict: 0, tags: []})`
+* body: `JSON.stringify` following object
+
+  ```js
+  {
+    "comment": String,
+    "illust_id": IdString,
+    "restrict": Number, // 0 -> public, 1 -> private
+    "tags": TagString[],
+  }
+  ```
 
 ### response
 ```js
@@ -422,8 +440,23 @@ ref: [Pixiv 一鍵收藏 EX](https://github.com/maple3142/browser-extensions/blo
   * Content-Type: application/x-www-form-urlencoded
 * credentials: same-origin             // with cookie
 * body:
-  * delete: `bookmark_id={{bookmark_id}}&mode=delete_illust_bookmark`
-  * add: `mode=save_illust_bookmark&illust_id={{illust_id}}&restrict=0&comment=&tags=&tt={{globalInitData.token}}`
+  * delete: following parameter concat as `application/x-www-form-urlencoded` format
+
+  |parameter|value|
+  |:-:|:-:|
+  |mode|delete_illust_bookmark|
+  |bookmark_id|IdString|
+
+  * add: following parameter concat as `application/x-www-form-urlencoded` format
+
+  |parameter|value|
+  |:-:|:-:|
+  |mode|save_illust_bookmark|
+  |illust_id|IdString|
+  |restrict|0 (public) or 1 (private)|
+  |comment|String|
+  |tags|TagString[].join(',')|
+  |tt|login token|
 
 ### response
 ```js
