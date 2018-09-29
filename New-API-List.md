@@ -433,6 +433,8 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
 
 ## postRPCDeleteBookmark / postRPCAddBookmark
 
+These are NOT new API but used in Patchouli.
+
 ref: [Pixiv 一鍵收藏 EX](https://github.com/maple3142/browser-extensions/blob/master/scripts/pixiv-one-click-bookmark-ex.user.js)
 
 * url: `/rpc/index.php`
