@@ -68,8 +68,8 @@ Return a string that contains no space
 {
   id: IdString,
   title: String,
-  illustType: Number, // One of [0 -> illust, 1 -> manga, 2 -> ugoira]
-  xRestrict: Number, // One of [0 -> General, 1 -> R-18, 2 -> R-18G]
+  illustType: Number, // One of [0 ⇒ illust, 1 ⇒ manga, 2 ⇒ ugoira]
+  xRestrict: Number, // One of [0 ⇒ General, 1 ⇒ R-18, 2 ⇒ R-18G]
   url: URLString,
   tags: TagString[],
   userId: IdString,
@@ -260,11 +260,11 @@ Return a string that contains no space
     id: IdString, // the same as illustId
     title: String, // the same as illustTitle
     description: String, // the same as illustComment
-    illustType: Number, // One of [0 -> illust, 1 -> manga, 2 -> ugoira]
+    illustType: Number, // One of [0 ⇒ illust, 1 ⇒ manga, 2 ⇒ ugoira]
     createDate: DateString, // format: "yyyy-mm-ddTHH:MM:SS+00:00" (like Date.prototypr.toISOString but no Z)
     uploadDate: DateString,
     restrict: Number, // ???
-    xRestrict: Number, // One of [0 -> General, 1 -> R-18, 2 -> R-18G]
+    xRestrict: Number, // One of [0 ⇒ General, 1 ⇒ R-18, 2 ⇒ R-18G]
     urls: {
       mini: URLString,
       thumb: URLString,
@@ -414,7 +414,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   {
     "comment": String,
     "illust_id": IdString,
-    "restrict": Number, // 0 -> public, 1 -> private
+    "restrict": Number, // 0 ⇒ public, 1 ⇒ private
     "tags": TagString[],
   }
   ```
