@@ -111,7 +111,7 @@ Return a string that contains no space
 ```
 
 ## getUserData
-* url: `/ajax/user/{{user_id}}`
+* url: `/ajax/user/:user_id`
 * method: `GET`
 
 ### response
@@ -136,7 +136,7 @@ Return a string that contains no space
 }
 ```
 ## getUserIllustsData
-* url: `/ajax/user/{{user_id}}/illusts`
+* url: `/ajax/user/:user_id/illusts`
 * method: `GET`
 * param: `ids[]={{illust_id[0]}}&ids[]={{illust_id[1]}}&...`
   * limit≧65
@@ -154,7 +154,7 @@ Return a string that contains no space
 }
 ```
 ## getUserProfileData
-* url: `/ajax/user/{{user_id}}/profile/all`
+* url: `/ajax/user/:user_id/profile/all`
 * method: `GET`
 * Has [NullBodyResponse](#basicresponseformat): `null`
 
@@ -204,7 +204,7 @@ Return a string that contains no space
 ```
 
 ## getUserBookmarkData
-* url: `/ajax/user/{{user_id}}/illusts/bookmarks`
+* url: `/ajax/user/:user_id/illusts/bookmarks`
 * method: `GET`
 * param: `limit=&offset=&rest=&tag=`
   * offset, limit: fetch `offset` data from `offset`
@@ -225,7 +225,7 @@ Return a string that contains no space
 ```
 
 ## getIllustBookmarkData
-* url: `/ajax/illust/{{illust_id}}/bookmarkData`
+* url: `/ajax/illust/:illust_id/bookmarkData`
 * method: `GET`
 
 ### response
@@ -245,7 +245,7 @@ Return a string that contains no space
 ```
 
 ## getIllustData
-* url: `/ajax/illust/{{illust_id}}`
+* url: `/ajax/illust/:illust_id`
 * method: `GET`
 
 ### response
@@ -354,7 +354,7 @@ Return a string that contains no space
 ```
 
 ## getIllustUgoiraMeta
-* url: `/ajax/illust/{{illust_id}}/ugoira_meta`
+* url: `/ajax/illust/:illust_id/ugoira_meta`
 * method: `GET`
 
 ### response
@@ -447,19 +447,19 @@ ref: [Pixiv 一鍵收藏 EX](https://github.com/maple3142/browser-extensions/blo
 
   |parameter|value|
   |:-:|:-:|
-  |mode|delete_illust_bookmark|
-  |bookmark_id|IdString|
+  |mode        |"delete_illust_bookmark"|
+  |bookmark_id |IdString|
 
   * add: following parameter concat as `application/x-www-form-urlencoded` format
 
   |parameter|value|
   |:-:|:-:|
-  |mode|save_illust_bookmark|
-  |illust_id|IdString|
-  |restrict|0 (public) or 1 (private)|
-  |comment|String|
-  |tags|TagString[].join(',')|
-  |tt|login token|
+  |mode      |"save_illust_bookmark"|
+  |illust_id |IdString|
+  |restrict  |0 (public) or 1 (private)|
+  |comment   |String|
+  |tags      |TagString[].join(',')|
+  |tt        |login token|
 
 ### response
 ```js
