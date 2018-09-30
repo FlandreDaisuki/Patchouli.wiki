@@ -138,7 +138,7 @@ Return a string that contains no space
 ## getUserIllustsData
 * url: `/ajax/user/:user_id/illusts`
 * method: `GET`
-* param: `ids[]={{illust_id[0]}}&ids[]={{illust_id[1]}}&...`
+* param: `?ids[]={{illust_id[0]}}&ids[]={{illust_id[1]}}&...`
   * limit≧65
 * Has [NullBodyResponse](#basicresponseformat): `[]`
 
@@ -206,7 +206,7 @@ Return a string that contains no space
 ## getUserBookmarkData
 * url: `/ajax/user/:user_id/illusts/bookmarks`
 * method: `GET`
-* param: `limit=&offset=&rest=&tag=`
+* param: `?limit=&offset=&rest=&tag=`
   * offset, limit: fetch `offset` data from `offset`
   * rest: `show` as public, `hide` as private
   * tag: TagString join with `,`
