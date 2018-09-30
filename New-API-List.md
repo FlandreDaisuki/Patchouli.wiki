@@ -249,7 +249,7 @@ Return a string that contains no space
 * url: `/ajax/user/:user_id/illusts/bookmarks`
 * method: `GET`
 * param: `?limit=&offset=&rest=&tag=`
-  * offset, limit: fetch `offset` data from `offset`
+  * offset, limit: fetch count of `limit` data from `offset`
   * rest: `show` as public, `hide` as private
   * tag: TagString join with `,`
 * Has [NullBodyResponse](#basicresponseformat): `null`
