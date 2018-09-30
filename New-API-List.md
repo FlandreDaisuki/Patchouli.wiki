@@ -4,38 +4,41 @@
 
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="創用 CC 授權條款" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a>
 
-* [Pre-define Struct](#pre-define-struct)
-  * [BasicResponseFormat](#basicresponseformat)
-  * [DynamicHTMLScriptURL](#dynamichtmlscripturl)
-  * [IdString](#idstring)
-  * [TagString](#tagstring)
-  * [BasicIllustData](#basicillustdata)
-  * [TagDetailData](#tagdetaildata)
-  * [PickupableData](#pickupabledata)
-* [getUserData](#getuserdata)
-  * [response](#response)
-* [getUserIllustsData](#getuserillustsdata)
-  * [response](#response-1)
-* [getUserProfileData](#getuserprofiledata)
-  * [response](#response-2)
-* [getUserBookmarkData](#getuserbookmarkdata)
-  * [response](#response-3)
-* [getIllustBookmarkData](#getillustbookmarkdata)
-  * [response](#response-4)
-* [getIllustData](#getillustdata)
-  * [response](#response-5)
-* [getIllustUgoiraMeta](#getillustugoirameta)
-  * [response](#response-6)
-* [postIllustLike](#postillustlike)
-  * [response](#response-7)
-* [postAddBookmark](#postaddbookmark)
-  * [response](#response-8)
-* [postRPCDeleteBookmark / postRPCAddBookmark](#postrpcdeletebookmark--postrpcaddbookmark)
-  * [response](#response-9)
+- [Pre-define Struct](#pre-define-struct)
+  - [BasicResponseFormat](#basicresponseformat)
+  - [DynamicHTMLScriptURL](#dynamichtmlscripturl)
+  - [IdString](#idstring)
+  - [TagString](#tagstring)
+  - [BasicIllustData](#basicillustdata)
+  - [TagDetailData](#tagdetaildata)
+  - [PickupableData](#pickupabledata)
+- [getUserData](#getuserdata)
+  - [response](#response)
+- [getUserIllustsData](#getuserillustsdata)
+  - [response](#response-1)
+- [getUserProfileData](#getuserprofiledata)
+  - [response](#response-2)
+- [getUserBookmarkTagsData](#getuserbookmarktagsdata)
+  - [response](#response-3)
+- [getUserBookmarkData](#getuserbookmarkdata)
+  - [response](#response-4)
+- [getIllustBookmarkData](#getillustbookmarkdata)
+  - [response](#response-5)
+- [getIllustData](#getillustdata)
+  - [response](#response-6)
+- [getIllustUgoiraMeta](#getillustugoirameta)
+  - [response](#response-7)
+- [postIllustLike](#postillustlike)
+  - [response](#response-8)
+- [postAddBookmark](#postaddbookmark)
+  - [response](#response-9)
+- [postRPCDeleteBookmark / postRPCAddBookmark](#postrpcdeletebookmark--postrpcaddbookmark)
+  - [response](#response-10)
 
 ## Pre-define Struct
 
 ### BasicResponseFormat
+
 ```js
 // return status code: 2xx
 {
@@ -55,15 +58,19 @@
 ```
 
 ### DynamicHTMLScriptURL
+
 Return a script string that will call `document.write`
 
 ### IdString
+
 Return a string that is integer number greater than 0
 
 ### TagString
+
 Return a string that contains no space
 
 ### BasicIllustData
+
 ```js
 {
   id: IdString,
@@ -85,6 +92,7 @@ Return a string that contains no space
 ```
 
 ### TagDetailData
+
 ```js
 {
   tag: TagString,
@@ -100,6 +108,7 @@ Return a string that contains no space
 ```
 
 ### PickupableData
+
 ```js
 {
   type: String, // One of ['fanbox', 'comikeWebCatalog', ???]
@@ -111,10 +120,12 @@ Return a string that contains no space
 ```
 
 ## getUserData
+
 * url: `/ajax/user/:user_id`
 * method: `GET`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -136,6 +147,7 @@ Return a string that contains no space
 }
 ```
 ## getUserIllustsData
+
 * url: `/ajax/user/:user_id/illusts`
 * method: `GET`
 * param: `?ids[]={{illust_id[0]}}&ids[]={{illust_id[1]}}&...`
@@ -143,6 +155,7 @@ Return a string that contains no space
 * Has [NullBodyResponse](#basicresponseformat): `[]`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -153,12 +166,15 @@ Return a string that contains no space
   },
 }
 ```
+
 ## getUserProfileData
+
 * url: `/ajax/user/:user_id/profile/all`
 * method: `GET`
 * Has [NullBodyResponse](#basicresponseformat): `null`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -203,7 +219,33 @@ Return a string that contains no space
 }
 ```
 
+## getUserBookmarkTagsData
+
+* url: `/ajax/user/:user_id/illusts/bookmark/tags`
+* method: `GET`
+
+### response
+
+```js
+{
+  error: Boolean,
+  message: String,
+  body: {
+    public: ({
+      tag: String,
+      cnt: String, // String of Number... why........
+    })[],
+    private: ({
+      tag: String,
+      cnt: String,
+    })[],
+    tooManyBookmark: Boolean, // ???
+  },
+}
+```
+
 ## getUserBookmarkData
+
 * url: `/ajax/user/:user_id/illusts/bookmarks`
 * method: `GET`
 * param: `?limit=&offset=&rest=&tag=`
@@ -213,6 +255,7 @@ Return a string that contains no space
 * Has [NullBodyResponse](#basicresponseformat): `null`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -225,10 +268,12 @@ Return a string that contains no space
 ```
 
 ## getIllustBookmarkData
+
 * url: `/ajax/illust/:illust_id/bookmarkData`
 * method: `GET`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -245,10 +290,12 @@ Return a string that contains no space
 ```
 
 ## getIllustData
+
 * url: `/ajax/illust/:illust_id`
 * method: `GET`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -354,10 +401,12 @@ Return a string that contains no space
 ```
 
 ## getIllustUgoiraMeta
+
 * url: `/ajax/illust/:illust_id/ugoira_meta`
 * method: `GET`
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -377,7 +426,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
 
 * url: `/ajax/illusts/like`
 * method: `POST`
-* headers: 
+* headers:
   * Content-Type: application/json
   * x-csrf-token: globalInitData.token
 * credentials: same-origin             // with cookie
@@ -390,6 +439,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   ```
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -404,7 +454,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
 
 * url: `/ajax/illusts/bookmarks/add`
 * method: `POST`
-* headers: 
+* headers:
   * Content-Type: application/json
   * x-csrf-token: globalInitData.token
 * credentials: same-origin             // with cookie
@@ -420,6 +470,7 @@ ref: [Pixiv Auto Like](https://github.com/FlandreDaisuki/My-Browser-Extensions/b
   ```
 
 ### response
+
 ```js
 {
   error: Boolean,
@@ -439,7 +490,7 @@ ref: [Pixiv 一鍵收藏 EX](https://github.com/maple3142/browser-extensions/blo
 
 * url: `/rpc/index.php`
 * method: `POST`
-* headers: 
+* headers:
   * Content-Type: application/x-www-form-urlencoded
 * credentials: same-origin             // with cookie
 * body:
@@ -462,6 +513,7 @@ ref: [Pixiv 一鍵收藏 EX](https://github.com/maple3142/browser-extensions/blo
   |tt        |login token|
 
 ### response
+
 ```js
 {
   error: Boolean,
