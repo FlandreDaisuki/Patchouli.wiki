@@ -1,6 +1,6 @@
-[[English](#tag-filter-query-usage-wip)] - [[中文](#標籤過濾查詢式-開發中)]
+[[English](#tag-filter-query-usage)] - [[中文](#標籤過濾查詢式)]
 
-# Tag Filter Query Usage (WIP)
+# Tag Filter Query Usage
 
 Pure RexExp implementation before v4.1.x
 
@@ -52,7 +52,7 @@ Plan to implement *Tag Filter Query* on v4.2.0
 - `A && -B || C`
   - use different operators in same level expression
 
-# 標籤過濾查詢式 (開發中)
+# 標籤過濾查詢式
 
 v4.1.x 以前使用正規表達式
 
